@@ -1,0 +1,130 @@
+---
+import "remixicon/fonts/remixicon.css";
+import { fetchLatestArticles } from "../lib/rss";
+
+const articles = await fetchLatestArticles({ limit: 3 });
+
+const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+const ALL_ARTICLES_URL = "https://www.egermano.com/artigos";
+---
+
+<section class="last-articles" id="last-articles">
+  <h2 class="center">Últimos artigos</h2>
+  {
+    articles.map((article) => (
+      <a
+        href={article.link}
+        class="article"
+        title={article.title}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="article-icon">
+          <i class="ri-article-line" />
+        </span>
+        <span class="article-content">
+          <h3 class="article-title">{article.title}</h3>
+          <time class="article-date" datetime={article.pubDate.toISOString()}>
+            {dateFormatter.format(article.pubDate)}
+          </time>
+        </span>
+      </a>
+    ))
+  }
+  <a
+    class="all-articles"
+    href={ALL_ARTICLES_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Ver todos os artigos
+    <i class="ri-arrow-right-line" />
+  </a>
+</section>
+
+<style>
+  .center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .last-articles {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .article {
+    padding: 0.75rem;
+    display: flex;
+    border: 1px solid var(--zinc-800);
+    border-radius: 1rem;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .article-icon {
+    width: 3rem;
+    height: 3rem;
+    margin-right: 1.125rem;
+    background: var(--zinc-900);
+    border-radius: 0.5rem;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .article-icon i {
+    font-size: 1.5rem;
+    color: var(--zinc-50);
+  }
+
+  .article-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+  }
+
+  .article-title {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--zinc-50);
+    overflow-wrap: break-word;
+  }
+
+  .article-date {
+    font-size: 0.875rem;
+    color: var(--zinc-400);
+  }
+
+  .all-articles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid var(--zinc-800);
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    color: var(--zinc-400);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .all-articles i {
+    font-size: 1rem;
+  }
+
+  .all-articles:hover {
+    color: var(--zinc-50);
+  }
+</style>
