@@ -70,17 +70,54 @@ list_objects() {
     done
     [[ -z "$page" ]] && { echo "List failed after retries" >&2; exit 1; }
     all+="$page"
-    next=$(echo "$page" | grep -oP '"next_page":\s*"\K[^"]+' || true)
+    # The next-page token may sit under different field names.
+    next=$(echo "$page" | grep -oP '"(next_page|next_page_token|next)":\s*"\K[^"]+' | head -1 || true)
     if [[ -z "$next" ]]; then break; fi
     url="$API?page_size=100&next_page=$next"
   done
-  echo "$all" | grep -oP '"key":\s*"\K[^"]+' | grep "^$PREFIX"
+  printf '%s' "$all"
+}
+
+# Extract object keys from a listing response. The API may name the field
+# "key" or "object_key", and keys may or may not carry the deploy prefix.
+extract_keys() {
+  echo "$1" | grep -oP '"(key|object_key)":\s*"\K[^"]+'
 }
 
 echo "Bucket: $BUCKET  Prefix: $PREFIX"
-keys=$(list_objects)
+raw=$(list_objects)
+keys=$(extract_keys "$raw")
+if [[ -z "$keys" ]]; then
+  # Parsing failed: show the raw response so the shape can be diagnosed, and
+  # try every key-like field in it.
+  echo "WARNING: no object keys parsed from the listing response:" >&2
+  echo "$raw" | head -c 2000 >&2
+  echo >&2
+  keys=$(echo "$raw" | grep -oP '"[a-z_]*key[a-z_]*":\s*"\K[^"]+' || true)
+  if [[ -z "$keys" ]]; then
+    echo "ERROR: could not extract any object keys; aborting." >&2
+    exit 1
+  fi
+  echo "Recovered keys with a generic key-field pattern." >&2
+fi
+
+# Prefer keys of the current deploy prefix; fall back to keys that merely
+# mention it; use every key as a last resort (the connector applies the
+# prefix, so the listing may not include it).
+prefixed=$(echo "$keys" | grep "^$PREFIX" || true)
+if [[ -n "$prefixed" ]]; then
+  keys="$prefixed"
+else
+  containing=$(echo "$keys" | grep "$PREFIX" || true)
+  if [[ -n "$containing" ]]; then
+    keys="$containing"
+  else
+    echo "WARNING: no key matches prefix '$PREFIX'; using all listed keys." >&2
+  fi
+fi
+
 count=$(echo "$keys" | grep -c . || true)
-echo "Found $count objects under prefix"
+echo "Found $count objects to fix"
 
 failed=0
 while IFS= read -r key; do
