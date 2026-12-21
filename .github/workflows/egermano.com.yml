@@ -111,6 +111,15 @@ jobs:
           azion build -y --debug
           azion deploy -y --no-color --debug --local
 
+      # The Azion CLI uploads objects without a Content-Type header, so Object
+      # Storage infers the type from the key extension — only .txt, .json and
+      # .png are inferred; everything else (including .html, .js, .css) is
+      # stored as application/octet-stream and browsers download pages instead
+      # of rendering them. Re-upload every object of the new prefix with the
+      # correct Content-Type. Retries in case the Azion storage API is flaky.
+      - name: Fix object content types
+        run: ./scripts/fix-object-content-types.sh "${{ secrets.AZION_PERSONAL_TOKEN }}"
+
       - name: Commit Azion files
         run: |
           git config --global user.name "github-actions[bot]"
