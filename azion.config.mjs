@@ -74,8 +74,7 @@ export default {
           setOrigin: {
             name: 'origin-storage-default',
             type: 'object_storage'
-          },
-          deliver: true
+          }
         }
       },
       {
@@ -130,6 +129,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: text/html']
         }
       },
@@ -145,6 +145,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: text/css']
         }
       },
@@ -160,6 +161,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: text/javascript']
         }
       },
@@ -175,6 +177,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: application/json']
         }
       },
@@ -190,6 +193,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/svg+xml']
         }
       },
@@ -205,6 +209,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: application/rss+xml']
         }
       },
@@ -220,6 +225,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: application/xml']
         }
       },
@@ -235,6 +241,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: application/manifest+json']
         }
       },
@@ -250,6 +257,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: font/woff2']
         }
       },
@@ -265,6 +273,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: font/woff']
         }
       },
@@ -280,6 +289,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: font/ttf']
         }
       },
@@ -295,6 +305,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/png']
         }
       },
@@ -310,6 +321,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/jpeg']
         }
       },
@@ -325,6 +337,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/gif']
         }
       },
@@ -340,6 +353,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/webp']
         }
       },
@@ -355,6 +369,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: image/x-icon']
         }
       },
@@ -370,6 +385,7 @@ export default {
           }
         ],
         behavior: {
+          filterHeader: 'Content-Type',
           setHeaders: ['Content-Type: application/pdf']
         }
       }
