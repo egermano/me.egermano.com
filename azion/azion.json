@@ -3,7 +3,7 @@
   "bucket": "meegermanocom",
   "preset": "astro",
   "env": "production",
-  "prefix": "20261221233812",
+  "prefix": "20261221234218",
   "not-first-run": true,
   "function": {
     "id": 45269,
@@ -56,91 +56,6 @@
         "id": 413791,
         "name": "Redirect to index.html for Subpaths",
         "phase": "request"
-      },
-      {
-        "id": 1596773,
-        "name": "Content-Type for HTML",
-        "phase": "response"
-      },
-      {
-        "id": 1596774,
-        "name": "Content-Type for CSS",
-        "phase": "response"
-      },
-      {
-        "id": 1596775,
-        "name": "Content-Type for JavaScript",
-        "phase": "response"
-      },
-      {
-        "id": 1596776,
-        "name": "Content-Type for JSON and source maps",
-        "phase": "response"
-      },
-      {
-        "id": 1596777,
-        "name": "Content-Type for SVG",
-        "phase": "response"
-      },
-      {
-        "id": 1596778,
-        "name": "Content-Type for RSS",
-        "phase": "response"
-      },
-      {
-        "id": 1596779,
-        "name": "Content-Type for XML",
-        "phase": "response"
-      },
-      {
-        "id": 1596780,
-        "name": "Content-Type for web manifests",
-        "phase": "response"
-      },
-      {
-        "id": 1596781,
-        "name": "Content-Type for WOFF2",
-        "phase": "response"
-      },
-      {
-        "id": 1596782,
-        "name": "Content-Type for WOFF",
-        "phase": "response"
-      },
-      {
-        "id": 1596783,
-        "name": "Content-Type for TTF and OTF",
-        "phase": "response"
-      },
-      {
-        "id": 1596784,
-        "name": "Content-Type for PNG",
-        "phase": "response"
-      },
-      {
-        "id": 1596785,
-        "name": "Content-Type for JPEG",
-        "phase": "response"
-      },
-      {
-        "id": 1596786,
-        "name": "Content-Type for GIF",
-        "phase": "response"
-      },
-      {
-        "id": 1596787,
-        "name": "Content-Type for WebP and AVIF",
-        "phase": "response"
-      },
-      {
-        "id": 1596788,
-        "name": "Content-Type for ICO",
-        "phase": "response"
-      },
-      {
-        "id": 1596789,
-        "name": "Content-Type for PDF",
-        "phase": "response"
       }
     ]
   },
