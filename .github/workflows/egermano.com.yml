@@ -120,6 +120,13 @@ jobs:
       - name: Fix object content types
         run: ./scripts/fix-object-content-types.sh "${{ secrets.AZION_PERSONAL_TOKEN }}"
 
+      # The deploy's purge-on-publish runs before the content-type fix, so a
+      # request landing in that window caches the octet-stream response (the
+      # cache key ignores query strings, so it sticks). Purge again after the
+      # objects have been rewritten.
+      - name: Purge edge cache
+        run: azion purge --wildcard "me.egermano.com/*" -y
+
       - name: Commit Azion files
         run: |
           git config --global user.name "github-actions[bot]"
