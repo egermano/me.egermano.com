@@ -59,7 +59,7 @@ content_type_for() {
 }
 
 list_objects() {
-  local url="$API?page_size=100" next="$PREFIX/" all="" page
+  local url="$API?page_size=100" next="" all="" page
   while true; do
     page=""
     for attempt in 1 2 3 4 5; do
@@ -69,11 +69,18 @@ list_objects() {
       sleep 30
     done
     [[ -z "$page" ]] && { echo "List failed after retries" >&2; exit 1; }
-    all+="$page"
-    # The next-page token may sit under different field names.
-    next=$(echo "$page" | grep -oP '"(next_page|next_page_token|next)":\s*"\K[^"]+' | head -1 || true)
+    all+="$page"$'\n'
+    # Follow pagination: the token may appear under different field names, and
+    # may be a bare token or a full URL.
+    next=$(echo "$page" | grep -oP '"(next_page|next_page_token|next)":
+?\s*"?\K[a-zA-Z0-9?=&:/%._-]+' | grep -v '^null$\|^$' | head -1 || true)
     if [[ -z "$next" ]]; then break; fi
-    url="$API?page_size=100&next_page=$next"
+    if [[ "$next" == http* ]]; then
+      url="$next"
+    else
+      url="$API?page_size=100&next_page=$next"
+    fi
+    echo "Fetching next listing page..." >&2
   done
   printf '%s' "$all"
 }
@@ -101,20 +108,17 @@ if [[ -z "$keys" ]]; then
   echo "Recovered keys with a generic key-field pattern." >&2
 fi
 
-# Prefer keys of the current deploy prefix; fall back to keys that merely
-# mention it; use every key as a last resort (the connector applies the
-# prefix, so the listing may not include it).
+# Only objects of the current deploy prefix are relevant; abort if the full
+# listing contains none (better a loud failure than silently rewriting
+# objects of old deploys).
 prefixed=$(echo "$keys" | grep "^$PREFIX" || true)
-if [[ -n "$prefixed" ]]; then
-  keys="$prefixed"
-else
-  containing=$(echo "$keys" | grep "$PREFIX" || true)
-  if [[ -n "$containing" ]]; then
-    keys="$containing"
-  else
-    echo "WARNING: no key matches prefix '$PREFIX'; using all listed keys." >&2
-  fi
+if [[ -z "$prefixed" ]]; then
+  echo "ERROR: no key starts with prefix '$PREFIX' in the full listing." >&2
+  echo "Refusing to rewrite objects of other deploys. Raw keys:" >&2
+  echo "$keys" | head -30 >&2
+  exit 1
 fi
+keys="$prefixed"
 
 count=$(echo "$keys" | grep -c . || true)
 echo "Found $count objects to fix"
