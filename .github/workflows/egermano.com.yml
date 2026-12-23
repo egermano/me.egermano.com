@@ -111,22 +111,6 @@ jobs:
           azion build -y --debug
           azion deploy -y --no-color --debug --local
 
-      # The Azion CLI uploads objects without a Content-Type header, so Object
-      # Storage infers the type from the key extension — only .txt, .json and
-      # .png are inferred; everything else (including .html, .js, .css) is
-      # stored as application/octet-stream and browsers download pages instead
-      # of rendering them. Re-upload every object of the new prefix with the
-      # correct Content-Type. Retries in case the Azion storage API is flaky.
-      - name: Fix object content types
-        run: ./scripts/fix-object-content-types.sh "${{ secrets.AZION_PERSONAL_TOKEN }}"
-
-      # The deploy's purge-on-publish runs before the content-type fix, so a
-      # request landing in that window caches the octet-stream response (the
-      # cache key ignores query strings, so it sticks). Purge again after the
-      # objects have been rewritten.
-      - name: Purge edge cache
-        run: azion purge --wildcard "me.egermano.com/*" -y
-
       - name: Commit Azion files
         run: |
           git config --global user.name "github-actions[bot]"
@@ -138,3 +122,9 @@ jobs:
             git commit -m "[skip ci] Update azion files"
             git push origin ${{ github.head_ref || github.ref_name }}
           fi
+
+      # azion.config.mjs sets the Content-Type at the edge. Responses cached
+      # before the rules propagate keep the old header, so purge and check until
+      # the site is right. Runs last so azion.json is committed even if it fails.
+      - name: Purge edge cache and check content types
+        run: ./scripts/check-content-types.sh
