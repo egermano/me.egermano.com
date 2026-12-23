@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Purges the edge cache and checks that the live site is served with the right
-# Content-Type, retrying while the deploy propagates.
+# Checks that the live site is served with the right Content-Type, retrying
+# while the deploy propagates to the edge (it takes several minutes). It does not
+# purge: `azion deploy` purges changed files and the cache TTL covers the rest.
 #
 # Usage: ./scripts/check-content-types.sh [base-url]
-# Env:   PURGE=0 skips the purge; ATTEMPTS and INTERVAL (seconds) set the retries.
+# Env:   ATTEMPTS and INTERVAL (seconds) set the retries.
 set -uo pipefail
 
 BASE=${1:-https://me.egermano.com}
-HOST=${BASE#*://}
-ATTEMPTS=${ATTEMPTS:-10}
+ATTEMPTS=${ATTEMPTS:-30}
 INTERVAL=${INTERVAL:-30}
 BUILT_HTML=.edge/storage/index.html
 
@@ -50,13 +50,9 @@ check_all() {
 
 for ((i = 1; i <= ATTEMPTS; i++)); do
   echo "Attempt $i/$ATTEMPTS"
-  if [[ "${PURGE:-1}" == 1 ]]; then
-    azion purge --wildcard "$HOST/*" -y || echo "Purge failed, checking anyway"
-    sleep 5
-  fi
   check_all && exit 0
   ((i < ATTEMPTS)) && sleep "$INTERVAL"
 done
 
-echo "Content-Type still wrong after $ATTEMPTS attempts" >&2
+echo "Release or Content-Type still wrong after $ATTEMPTS attempts" >&2
 exit 1
