@@ -3,7 +3,7 @@
   "bucket": "meegermanocom",
   "preset": "astro",
   "env": "production",
-  "prefix": "20261223150509",
+  "prefix": "20261223215341",
   "not-first-run": true,
   "function": {
     "id": 45269,
@@ -56,6 +56,91 @@
         "id": 413791,
         "name": "Redirect to index.html for Subpaths",
         "phase": "request"
+      },
+      {
+        "id": 1599494,
+        "name": "Content-Type for HTML",
+        "phase": "response"
+      },
+      {
+        "id": 1599495,
+        "name": "Content-Type for CSS",
+        "phase": "response"
+      },
+      {
+        "id": 1599496,
+        "name": "Content-Type for JavaScript",
+        "phase": "response"
+      },
+      {
+        "id": 1599497,
+        "name": "Content-Type for JSON",
+        "phase": "response"
+      },
+      {
+        "id": 1599498,
+        "name": "Content-Type for XML",
+        "phase": "response"
+      },
+      {
+        "id": 1599499,
+        "name": "Content-Type for SVG",
+        "phase": "response"
+      },
+      {
+        "id": 1599500,
+        "name": "Content-Type for ICO",
+        "phase": "response"
+      },
+      {
+        "id": 1599501,
+        "name": "Content-Type for PNG",
+        "phase": "response"
+      },
+      {
+        "id": 1599502,
+        "name": "Content-Type for JPEG",
+        "phase": "response"
+      },
+      {
+        "id": 1599503,
+        "name": "Content-Type for GIF",
+        "phase": "response"
+      },
+      {
+        "id": 1599504,
+        "name": "Content-Type for WebP",
+        "phase": "response"
+      },
+      {
+        "id": 1599505,
+        "name": "Content-Type for AVIF",
+        "phase": "response"
+      },
+      {
+        "id": 1599506,
+        "name": "Content-Type for WOFF",
+        "phase": "response"
+      },
+      {
+        "id": 1599507,
+        "name": "Content-Type for WOFF2",
+        "phase": "response"
+      },
+      {
+        "id": 1599508,
+        "name": "Content-Type for TTF",
+        "phase": "response"
+      },
+      {
+        "id": 1599509,
+        "name": "Content-Type for EOT",
+        "phase": "response"
+      },
+      {
+        "id": 1599510,
+        "name": "Content-Type for PDF",
+        "phase": "response"
       }
     ]
   },
