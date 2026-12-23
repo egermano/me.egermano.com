@@ -123,8 +123,7 @@ jobs:
             git push origin ${{ github.head_ref || github.ref_name }}
           fi
 
-      # azion.config.mjs sets the Content-Type at the edge. Responses cached
-      # before the rules propagate keep the old header, so purge and check until
-      # the site is right. Runs last so azion.json is committed even if it fails.
-      - name: Purge edge cache and check content types
+      # azion.config.mjs sets the Content-Type at the edge. Wait for the release to
+      # propagate and check it. Runs last so azion.json is committed even if it fails.
+      - name: Check live content types
         run: ./scripts/check-content-types.sh
